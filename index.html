@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sol Sublimaciones</title>
+
+<style>
+/* ====== General ====== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #fff;
+    color: #111;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ====== Header ====== */
+header {
+    background: #000;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 {
+    font-size: 3em;
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+    animation: titleBounce 2s ease infinite alternate;
+}
+
+@keyframes titleBounce {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+header p {
+    margin-top: 10px;
+    font-size: 1.2em;
+}
+
+/* ====== Nav ====== */
+nav {
+    text-align: center;
+    padding: 15px;
+    background: #f4f4f4;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+nav a {
+    margin: 0 15px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #000;
+}
+
+/* ====== Section ====== */
+section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2em;
+}
+
+/* ====== Grid Cards ====== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    border: 1px solid #ddd;
+    padding: 20px;
+    text-align: center;
+    background: #fafafa;
+    transition: 0.3s;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.price {
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+button {
+    background: black;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #333;
+}
+
+/* ====== Footer ====== */
+footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer .social a {
+    color: white;
+    margin: 0 10px;
+}
+
+/* ====== Lluvia de íconos ====== */
+.icon-fall {
+    position: fixed;
+    font-size: 24px;
+    color: black;
+    top: -50px;
+    pointer-events: none;
+    z-index: 0;
+    animation-name: fall;
+    animation-timing-function: linear;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* ====== Modal Catalogo ====== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    border-radius: 10px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1 id="title">Sol Sublimaciones</h1>
+    <p>Moda personalizada en Paraguay • Desde 2025</p>
+</header>
+
+<nav>
+    <a href="#" onclick="openCatalog('remeras')">Remeras</a>
+    <a href="#" onclick="openCatalog('tazas')">Tazas</a>
+    <a href="#" onclick="openCatalog('cuadros')">Cuadros</a>
+    <a href="#contacto">Contacto</a>
+</nav>
+
+<section id="contacto">
+    <h2>Contacto</h2>
+    <p style="text-align:center;">
+        Paraguay<br>
+        WhatsApp: +595XXXXXXXXX<br>
+        Instagram: @tucuenta<br>
+        TikTok: @tucuenta
+    </p>
+</section>
+
+<footer>
+    © 2025 Sol Sublimaciones
+    <div class="social">
+        <a href="#">WhatsApp</a>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+    </div>
+</footer>
+
+<!-- ====== Modal de Catalogo ====== -->
+<div id="catalogModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeCatalog()">&times;</span>
+        <h2 id="catalogTitle">Catálogo</h2>
+        <div id="catalogItems" class="catalog-grid">
+            <!-- Productos aparecerán aquí -->
+        </div>
+    </div>
+</div>
+
+<script>
+/* ====== Lluvia de íconos desde título ====== */
+const icons = ["👕","☕"]; // reemplaza luego por íconos negros o imágenes
+function createIcon() {
+    const icon = document.createElement("div");
+    icon.classList.add("icon-fall");
+    icon.style.left = Math.random()*100 + "vw";
+    icon.style.fontSize = (20+Math.random()*20)+"px";
+    icon.style.animationDuration = (5+Math.random()*10)+"s";
+    icon.textContent = icons[Math.floor(Math.random()*icons.length)];
+    document.body.appendChild(icon);
+    setTimeout(()=>{icon.remove()},15000);
+}
+
+// Generar varios iconos cada 300ms
+setInterval(createIcon,300);
+
+/* ====== Catalogo Modal ====== */
+const products = {
+    remeras: [
+        {name:"Remera Personalizada 1", price:"Gs. 50.000"},
+        {name:"Remera Personalizada 2", price:"Gs. 55.000"},
+    ],
+    tazas: [
+        {name:"Taza Personalizada 1", price:"Gs. 35.000"},
+        {name:"Taza Personalizada 2", price:"Gs. 40.000"},
+    ],
+    cuadros: [
+        {name:"Cuadro Sublimado 1", price:"Gs. 80.000"},
+        {name:"Cuadro Sublimado 2", price:"Gs. 90.000"},
+    ]
+};
+
+function openCatalog(category){
+    const modal = document.getElementById("catalogModal");
+    const title = document.getElementById("catalogTitle");
+    const items = document.getElementById("catalogItems");
+    items.innerHTML = "";
+    title.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+    products[category].forEach(p=>{
+        const div = document.createElement("div");
+        div.classList.add("card");
+        div.innerHTML = `<h3>${p.name}</h3><p class="price">${p.price}</p><button>Consultar</button>`;
+        items.appendChild(div);
+    });
+    modal.style.display="flex";
+}
+
+function closeCatalog(){
+    document.getElementById("catalogModal").style.display="none";
+}
+</script>
+
+</body>
+  </html>
